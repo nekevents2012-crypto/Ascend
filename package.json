@@ -1,0 +1,22 @@
+{
+  "name": "ascend",
+  "version": "0.2.0",
+  "private": true,
+  "description": "ASCEND — AI-powered programming tutor (DeepSeek backend)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "connect-mongo": "^6.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "express-session": "^1.19.0",
+    "mongoose": "^9.13.1"
+  }
+}

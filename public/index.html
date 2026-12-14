@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASCEND — Personal Learning Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Mobile Sidebar Overlay -->
+  <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Main Navigation">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">A</div>
+        <div>
+          <span class="brand-name">ASCEND</span>
+          <span class="brand-tag">Learning Prototype</span>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-page="dashboard">
+          <span class="nav-icon" aria-hidden="true">◈</span>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="mentor">
+          <span class="nav-icon" aria-hidden="true">✦</span>
+          <span>AI Mentor</span>
+        </button>
+        <button class="nav-item" data-page="roadmap">
+          <span class="nav-icon" aria-hidden="true">⚑</span>
+          <span>Learning Roadmap</span>
+        </button>
+        <button class="nav-item" data-page="practice">
+          <span class="nav-icon" aria-hidden="true">⚡</span>
+          <span>Practice</span>
+        </button>
+        <button class="nav-item" data-page="profile">
+          <span class="nav-icon" aria-hidden="true">◉</span>
+          <span>Profile</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="prototype-pill">
+          <span class="dot"></span>
+          <span>Session Mode Only</span>
+        </div>
+        <p class="sidebar-note">
+          Frontend prototype. Progress resets when you refresh the page.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="Toggle menu">
+            ☰
+          </button>
+          <h1 id="pageTitle" class="page-title">Dashboard</h1>
+        </div>
+
+        <div class="topbar-right">
+          <label for="globalCourseSelect" class="sr-only">Active Course</label>
+          <select id="globalCourseSelect" class="course-select" title="Switch active course">
+            <option value="biology">Biology — Foundations of Life</option>
+            <option value="programming">Programming — Zero to Developer</option>
+            <option value="guitar">Guitar — Beginner to Performer</option>
+          </select>
+          <button id="logoutBtn" class="btn btn-secondary" style="margin-left: 10px;">Log out</button>
+        </div>
+      </header>
+
+      <!-- Page Views -->
+      <main class="content">
+        <!-- 1. DASHBOARD -->
+        <section id="page-dashboard" class="page active">
+          <div class="hero-card">
+            <div>
+              <span class="badge badge-blue">Frontend Prototype • Session Memory</span>
+              <h2 id="welcomeHeading" class="hero-title">Welcome back, Learner</h2>
+              <p class="hero-subtitle">
+                Track your multi-subject skill growth across Biology, Programming, and Guitar.
+              </p>
+            </div>
+            <div class="overall-box">
+              <div class="overall-header">
+                <span>Overall Mastery</span>
+                <strong id="dashboardOverallPercent">0%</strong>
+              </div>
+              <div class="progress-track">
+                <div id="dashboardOverallBar" class="progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-two">
+            <!-- Current Learning Goal -->
+            <div class="card">
+              <div class="card-header">
+                <h3>Current Learning Goal</h3>
+                <button class="btn-link" data-jump="profile">Edit Goal</button>
+              </div>
+              <p id="dashboardCurrentGoal" class="goal-text"></p>
+              <div class="meta-row">
+                <span class="meta-chip" id="dashboardStudyTarget"></span>
+                <span class="meta-chip" id="dashboardActiveCourseBadge"></span>
+              </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card">
+              <div class="card-header">
+                <h3>Recent Activity</h3>
+                <span class="muted-small">This session</span>
+              </div>
+              <ul id="dashboardActivityList" class="activity-list"></ul>
+            </div>
+          </div>
+
+          <!-- Course Catalogue Overview -->
+          <div class="section-header">
+            <h3>Your Courses</h3>
+            <span class="muted-small">Each course uses a tailored learning &amp; practice format</span>
+          </div>
+          <div id="dashboardCoursesGrid" class="courses-grid"></div>
+        </section>
+
+        <!-- 2. AI MENTOR -->
+        <section id="page-mentor" class="page">
+          <div class="notice-banner">
+            <strong>Placeholder Mode:</strong> No live AI API is connected yet. Responses below are clearly labelled pre-written prototype replies.
+          </div>
+
+          <div class="card mentor-card">
+            <div id="mentorMessages" class="chat-messages" aria-live="polite"></div>
+
+            <div id="mentorQuickPrompts" class="quick-prompts">
+              <button class="chip-btn" data-prompt="Explain cellular respiration simply">Biology: Cellular respiration</button>
+              <button class="chip-btn" data-prompt="How do I debug a JavaScript loop?">Programming: Debug loops</button>
+              <button class="chip-btn" data-prompt="Tips for clean G to C chord transitions">Guitar: Chord transitions</button>
+            </div>
+
+            <form id="mentorForm" class="chat-input-row">
+              <input
+                id="mentorInput"
+                type="text"
+                class="text-input"
+                placeholder="Ask a question about Biology, Programming, or Guitar..."
+                autocomplete="off"
+                required
+              />
+              <button type="submit" class="btn btn-primary">Send</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 3. LEARNING ROADMAP -->
+        <section id="page-roadmap" class="page">
+          <div id="roadmapCourseTabs" class="course-tabs"></div>
+          <div id="roadmapHeaderCard" class="card roadmap-summary"></div>
+          <div id="roadmapTopicsList" class="roadmap-list"></div>
+        </section>
+
+        <!-- 4. PRACTICE -->
+        <section id="page-practice" class="page">
+          <div id="practiceCourseTabs" class="course-tabs"></div>
+          <div id="practiceContent"></div>
+        </section>
+
+        <!-- 5. PROFILE -->
+        <section id="page-profile" class="page">
+          <div class="grid-two">
+            <div class="card">
+              <div class="card-header">
+                <h3>Learner Profile &amp; Goals</h3>
+                <span class="badge badge-purple">Session Only</span>
+              </div>
+
+              <form id="profileForm" class="form-stack">
+                <div class="form-group">
+                  <label for="profileNameInput">Display Name</label>
+                  <input id="profileNameInput" type="text" class="text-input" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="profileFocusInput">Primary Course Focus</label>
+                  <select id="profileFocusInput" class="text-input">
+                    <option value="biology">Biology — Foundations of Life</option>
+                    <option value="programming">Programming — Zero to Developer</option>
+                    <option value="guitar">Guitar — Beginner to Performer</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="profileLevelInput">Experience Level</label>
+                  <select id="profileLevelInput" class="text-input">
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Self-paced Explorer">Self-paced Explorer</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="profileGoalInput">Current Learning Goal</label>
+                  <textarea id="profileGoalInput" rows="3" class="text-input" required></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="profileHoursInput">Weekly Study Target (hours)</label>
+                  <input id="profileHoursInput" type="number" min="1" max="40" class="text-input" required />
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Update Session Profile</button>
+                  <button type="button" id="resetSessionBtn" class="btn btn-secondary">Reset Session Progress</button>
+                </div>
+
+                <p id="profileSaveBanner" class="save-feedback" role="status"></p>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Course Progress Summary</h3>
+              </div>
+              <div id="profileStatsSummary" class="stats-stack"></div>
+              <div class="notice-banner subtle">
+                <strong>Prototype Notice:</strong> User accounts, passwords, and permanent database storage are intentionally omitted in this frontend-only build.
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+
+  <script>
+    fetch("/api/auth/me")
+      .then(r => r.json())
+      .then(d => {
+        if (!d.user) window.location.href = "/login.html";
+      })
+      .catch(() => { window.location.href = "/login.html"; });
+  </script>
+</body>
+</html>
